@@ -5,10 +5,10 @@ Priorisierte Liste nach Session 2026-10-17. Abarbeitung in Commit-Paketen.
 ---
 ---
 
-# Arbeitspaket: Tage-Filter vereinheitlicht ✅ (2026-12-24, umgesetzt v79)
+# Arbeitspaket: Tage-Filter vereinheitlicht ✅ (2026-12-24, umgesetzt v79 + v80)
 
 - [x] **[CHARTS]** Tage-Pills um **120** ergänzt: `30 · 60 · 90 · 120 · 180 · +`.
-- [x] **[ÜBERSICHT]** Gleiche Stufen wie im Chart (vorher nur `90 · 180`), „+ Eigene" bleibt.
+- [x] **[ÜBERSICHT]** Gleiche Stufen wie im Chart (vorher nur `90 · 180`). Seit v80 auch dort nur „+" statt „+ Eigene".
 - [x] **[BEIDE]** Eigene Anzahl startet bei **150** statt 120. Ein Zeilenumbruch der Pills auf schmalen
   Displays ist bewusst akzeptiert.
 - [x] **[CHARTS]** X-Achse: erster Strich lag bei Start mitten im Monat links außerhalb der Daten, Label

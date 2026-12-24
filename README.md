@@ -12,7 +12,10 @@ Sessions ohne weiteren Kontext weiterarbeiten können.
 > **v1 ist funktional fertig & abgenommen. Design-/UX-Feintuning ABGESCHLOSSEN. Backlog vollständig
 > abgearbeitet.**
 >
-> **Neueste Änderungen (2026-12-24, aktuell v79): Tage-Filter vereinheitlicht:**
+> **Neueste Änderungen (2026-12-24, aktuell v80):**
+> - Übersicht: Tage-Pill „+ Eigene" heißt jetzt wie in den Charts nur noch „+".
+>
+> **Frühere Änderungen (2026-12-24, v79): Tage-Filter vereinheitlicht:**
 > - Übersicht und Charts bieten dieselben Tage-Pills `30 · 60 · 90 · 120 · 180` plus eigene Anzahl
 >   (Charts „+", Übersicht „+ Eigene"). Die eigene Anzahl startet bei 150 (vorher 120).
 > - Chart-X-Achse: kein Monats-/Jahresstrich mehr links außerhalb der Daten (Label war abgeschnitten).

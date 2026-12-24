@@ -146,7 +146,7 @@ export function renderDashboard(container, ctx) {
       const pills = TAGE_STUFEN.map(n =>
         `<button class="tp ${filter.tage === n ? 'aktiv' : ''}" data-tage="${n}">${n}</button>`
       ).join('');
-      kontext = `<span class="tage-pills">${pills}<button class="tp ${istEigene ? 'aktiv' : ''}" data-tage="eigene">+ Eigene</button></span>`;
+      kontext = `<span class="tage-pills">${pills}<button class="tp ${istEigene ? 'aktiv' : ''}" data-tage="eigene">+</button></span>`;
     }
 
     container.innerHTML = `
