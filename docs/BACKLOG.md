@@ -2,6 +2,15 @@
 
 Priorisierte Liste nach Session 2026-10-17. Abarbeitung in Commit-Paketen.
 
+## Offene Punkte (Stand 2026-12-24)
+
+- [ ] **[PWA]** Rest der Abnahme v81: Offline-Start im Flugmodus, iPhone, und beim nächsten Update (v82)
+  prüfen, ob es direkt nach dem Deploy ankommt und danach sofort offline startet.
+- [ ] **[PROFIL]** Backup-Erinnerung nach X Einträgen (im Konzept vorgesehen, nie umgesetzt).
+- [ ] **[PROFIL]** „Letztes Backup" zeigt das UTC-Datum (`letztes_backup.slice(0, 10)` in `profil.js`),
+  kurz nach Mitternacht also den Vortag. Auf lokales Datum umstellen.
+- [ ] **[DOKU, optional]** Alltags-Kurzanleitung für den Dropbox-Ablauf auf zwei Geräten.
+
 ---
 ---
 
@@ -11,7 +20,7 @@ Priorisierte Liste nach Session 2026-10-17. Abarbeitung in Commit-Paketen.
   Jetzt vollständig, abgesichert durch `tests/sw-shell.test.js`.
 - [x] **[PWA]** Updates kamen bis zu 10 Minuten verspätet an (HTTP-Cache, `max-age=600`). App-Dateien
   laufen jetzt mit `cache: 'no-cache'`, die SW-Registrierung mit `updateViaCache: 'none'`.
-- [ ] Geräte-Abnahme durch Nutzer (Android, iPhone).
+- [x] Update auf v81 am Handy angekommen (2026-12-24). Rest der Abnahme: siehe „Offene Punkte" oben.
 
 ---
 ---
@@ -138,9 +147,9 @@ Priorisierte Liste nach Session 2026-10-17. Abarbeitung in Commit-Paketen.
 
 ---
 
-## Commit 7 — Chips/Seg dynamisch (Prio 99, später)
+## Commit 7 — Chips/Seg dynamisch (✅ erledigt 2026-11-16, siehe Phase B unten)
 
-- [ ] **[ÜBERALL]** `.seg-kompakt` per ResizeObserver automatisch setzen: wenn alle Buttons in einer Zeile passen → grauer Hintergrund-Container (`.seg-kompakt`), sonst blaue Umrandung (`.seg`). Ändert sich dynamisch bei Gerätedrehung. Aktuell statisch per Klasse gelöst (Session 2026-10-19).
+- [x] **[ÜBERALL]** `.seg-kompakt` per ResizeObserver automatisch setzen: wenn alle Buttons in einer Zeile passen → grauer Hintergrund-Container (`.seg-kompakt`), sonst blaue Umrandung (`.seg`). Ändert sich dynamisch bei Gerätedrehung. Aktuell statisch per Klasse gelöst (Session 2026-10-19).
 
 ---
 
@@ -337,6 +346,7 @@ unberührt. **Merke:** vor destruktiven Browser-Tests immer erst den Bestand exp
   **kein** `export` → per `importScripts` auch vom klassischen SW lesbar). sw.js leitet den Cache-Namen
   daraus ab (`'tracking-shell-v' + APP_VERSION`). **Folge für den Workflow:** Version künftig NUR in
   `version.js` hochzählen — UI-Fußzeile UND SW-Cache ziehen automatisch nach (nicht mehr sw.js editieren).
+  **ÜBERHOLT:** Es müssen doch ZWEI Stellen hoch, `version.js` UND `BUILD` in `sw.js` (siehe Phase F).
 
 ---
 

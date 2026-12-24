@@ -28,7 +28,7 @@
   Datenverlust beim Nutzer (dessen Daten liegen in seinem eigenen Browser).
 - Jede Änderung läuft über einen Implementer-Subagenten (TDD wo testbar), danach Browser-Check.
   Commits im Repo; **Push macht der Nutzer selbst via GitHub Desktop** (Repo:
-  https://github.com/kp-sauer/tracking-app, privat).
+  https://github.com/kp-sauer/tracking-app, bewusst öffentlich: vor jedem Commit auf Gesundheitsdaten prüfen).
 
 ## Design-System (zentral in app/css/app.css)
 - **Farb-Tokens** für Hell + Dunkel (eigene Dark-Werte, keine Invertierung). Chart-Farben pro
@@ -57,7 +57,7 @@ Im Store (`store.js`, nutzt reine `undo.js`): Snapshot-Stacks im Speicher (NICHT
    in `app/js/sw-strategie.js` ausgelagert + per node:test geprüft (sw.js dupliziert sie bewusst,
    da klassischer Worker ohne type:module → kein ES-import). Hinweis: SW registriert NUR in der
    Produktiv-Welt (`/`), NICHT in der Test-Welt (`/test/`) — dort ist `register('sw.js')` relativ
-   zum Dokument → 404 (main.js:67). War schon immer so, kein Regress; SW-Verifikation daher über
+   zum Dokument → 404 (Registrierung am Ende von main.js). War schon immer so, kein Regress; SW-Verifikation daher über
    `http://localhost:8000/` statt `/test/`.
 2. ~~**Statusmeldung** (Profil: nach Speichern/Import) verschwindet durch Store-Re-Render.~~ Für den
    **Import** ✅ GELÖST (2026-11-18, v73): der Import-Ergebnis-Dialog überlebt den Re-Render über die
@@ -94,6 +94,12 @@ Im Store (`store.js`, nutzt reine `undo.js`): Snapshot-Stacks im Speicher (NICHT
   - **Fallstrick 4, HTTP-Cache trotz network-first (seit v81):** Ein einfaches `fetch(req)` im SW darf aus
     dem HTTP-Cache antworten (GitHub Pages: `max-age=600`). Deshalb `no-cache` in `networkFirst`, `reload`
     in `install` und `updateViaCache: 'none'` bei der Registrierung (für `importScripts`).
+  - **Testrezept Update + Offline-Start (Playwright, `http://localhost:8000/`, nicht `/test/`):** Alte Version
+    online öffnen (SW installiert sich), neue Version einspielen, EINMAL online öffnen, per CDP
+    `Network.clearBrowserCache`, dann `context.setOffline(true)` und neu laden. Die App muss starten, der
+    Splash verschwinden. Ohne geleerten HTTP-Cache verdeckt dieser fehlende Module. Danach SW und Caches
+    im Testbrowser wieder entfernen. Ob der SW wirklich nachfragt, zeigt `transferSize` im SW-Kontext
+    (0 = aus dem HTTP-Cache).
 - **GitHub-Pages-Deploy: Zwei-Job-Workflow Pflicht** (seit 2026-11-23, realer Vorfall): Der Deploy
   (`.github/workflows/pages.yml`) schlug reproduzierbar fehl mit **„No artifacts named 'github-pages' were
   found" / „Found 0 artifact(s)"**. **Ursache:** Upload (`upload-pages-artifact`) und Deploy
@@ -194,11 +200,11 @@ Im Store (`store.js`, nutzt reine `undo.js`): Snapshot-Stacks im Speicher (NICHT
   prominenter blauer Marker mit Label, WHO-Schwellen (40/35/30) als dezente Striche (✓ wenn erreicht,
   Wert via title; überlappende WHO-Striche am eigenen Zwischenziel werden unterdrückt).
 - **Anzeigegröße** (Spec: `docs/specs/2026-10-15-anzeigegroesse-darstellung-live-design.md`):
-  `profil.anzeige_skala` (Prozent-Ganzzahl, Default 100). Stufen 90/100/110/120/130, reine Funktion
+  `profil.anzeige_skala` (Prozent-Ganzzahl, Default 100). Stufen 90/100/110, reine Funktion
   `effektiveSkala` + `SKALA_STUFEN` in app/js/theme.js (getestet in tests/anzeige.test.js). Anwendung
   via `document.documentElement.style.zoom` in `skalaAnwenden()` (main.js) — bewusst `zoom` statt
   `rem`, da CSS feste px nutzt. Mockup: mockups/05-anzeigegroesse.html (Variante D, A-Größen).
-  Hinweis: die zwei größten Stufen wurden später entfernt (Backlog Commit 1), Label → „Größe".
+  Hinweis: die zwei größten Stufen (120/130) wurden später entfernt (Backlog Commit 1), Label → „Größe".
 - Datenmodell additiv erweitert um optionales Top-Level `letztes_backup` (ISO), beim Export
   gesetzt; von baueExport NICHT mitexportiert (lokaler Marker), bricht pruefeImport nicht.
 - **Verlauf-Sparkline X-Achse: bewusst index-basiert** (nicht zeitproportional). `sparklinePunkte`
@@ -355,7 +361,8 @@ Im Store (`store.js`, nutzt reine `undo.js`): Snapshot-Stacks im Speicher (NICHT
   Jahr-Zweitzeile sichtbar bleibt). Die Ausdünnung betrifft NUR das Label in der `values`-Closure
   (Zeile 1 → Leerstring), NICHT die Tick-Positionen → Gitterlinien bleiben vollständig; `monatsTicksSek`
   unverändert. **Seit v79:** beide Tick-Funktionen liefern nur Ticks `>= minSek`. uPlot zeichnet Ticks aus
-  eigenen `splits` auch vor dem Skalenbeginn, das erste Label war dadurch links abgeschnitten. **Kombination mit der Jahr-Zweitzeile:** `zeigeJahr` (i===0 || Jahrwechsel) bleibt
+  eigenen `splits` auch vor dem Skalenbeginn, das erste Label war dadurch links abgeschnitten. „Gesamt" beginnt
+  deshalb erst mit `2024`, wenn die Daten nach dem 1. Januar 2023 starten. **Kombination mit der Jahr-Zweitzeile:** `zeigeJahr` (i===0 || Jahrwechsel) bleibt
   UNABHÄNGIG von der Ausdünnung → an einem Jahreswechsel-Tick erscheint das Jahr IMMER, auch wenn der
   Monatsname dort ausgedünnt wäre. **Merke:** `jahr`-Granularität braucht KEINE Ausdünnung (ein Label
   je Jahr reicht platzmäßig). Browser-verifiziert (hell+dunkel): 90/180 Tage je Monat einmal,

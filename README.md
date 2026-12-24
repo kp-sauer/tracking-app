@@ -9,14 +9,15 @@ Sessions ohne weiteren Kontext weiterarbeiten können.
 
 > ## Aktueller Stand (2026-12-24)
 >
-> **v1 ist funktional fertig & abgenommen. Design-/UX-Feintuning ABGESCHLOSSEN. Backlog vollständig
-> abgearbeitet.**
+> **v1 ist funktional fertig & abgenommen. Design-/UX-Feintuning ABGESCHLOSSEN. Geplante Pakete
+> umgesetzt, kleinere offene Punkte stehen oben in [`docs/BACKLOG.md`](docs/BACKLOG.md).**
 >
 > **Neueste Änderungen (2026-12-24, aktuell v81): Offline-Start und Updates zuverlässig:**
 > - Offline-Start direkt nach einem Update hing im Splash, weil der neue Cache nicht alle Module
 >   enthielt. Der Service Worker lädt jetzt alle Module schon bei der Installation.
 > - Updates kommen sofort an: App-Dateien werden immer beim Server nachgefragt (vorher bis zu
 >   10 Minuten alter Browser-Cache).
+> - v81 ist auf dem Handy angekommen (2026-12-24). Offener Rest der Abnahme: siehe Backlog.
 >
 > **Frühere Änderungen (2026-12-24, v80):**
 > - Übersicht: Tage-Pill „+ Eigene" heißt jetzt wie in den Charts nur noch „+".
@@ -102,8 +103,6 @@ Sessions ohne weiteren Kontext weiterarbeiten können.
 >   `app/js/swipe.js`; Chart-/Pill-/Datums-Zonen vom Swipe ausgenommen; im Onboarding aus.
 >
 > **Frühere Änderungen (2026-11-16, Version zentral in `app/js/version.js`):**
->
-> **Frühere Änderungen (2026-11-16, Version zentral in `app/js/version.js`):**
 > - **Zeitzonen-Bug behoben:** „heute" wird jetzt aus dem LOKALEN Gerätedatum abgeleitet (Helper
 >   `heuteLokal`), nicht mehr aus UTC — behebt den Urlaubs-Fehler (in Palau wurde morgens der Vortag
 >   vorgeschlagen).
@@ -146,7 +145,7 @@ Sessions ohne weiteren Kontext weiterarbeiten können.
 > - **Service-Worker** auf *network-first* umgestellt → App-Updates kommen sofort an (vorher zäh).
 > - **Profil** — Stammdaten (mit „Stammdaten speichern"-Button), **Ziel-Bereich** (Zielgewicht +
 >   bis zu 3 optionale Zwischenziele, je als BMI *oder* kg eingebbar), **Darstellung** inkl. neuer
->   **Anzeigegröße** (stufenlose UI-Skalierung 90–130 % per `zoom`), Backup. Darstellung & Ziele
+>   **Anzeigegröße** (UI-Skalierung in den Stufen 90/100/110 % per `zoom`), Backup. Darstellung & Ziele
 >   wirken sofort live und speichern automatisch.
 > - **Übersicht/Dashboard** — Hero (aktuelles Gewicht + 7-Tage-Trend + Ø, filter-unabhängig),
 >   **Zeitfilter** (Gesamt / Jahr / letzte N Tage), KPI-Grid (BMI mit WHO-Einordnung inkl.
@@ -292,7 +291,7 @@ ist „App funktioniert immer, online wie offline"; echter Mehrgeräte-Sync wird
 | **Hosting** | kostenloses Static-Hosting (z. B. GitHub Pages); App per URL aufs Handy |
 | **Datenspeicher** | **IndexedDB** lokal im Browser (Android + iOS); Gerät = Source of Truth |
 | **Sync** | kein Sync-Server; ein Hauptgerät, Desktop nur zum Anschauen (via Backup/URL). **Zwei-Geräte-Pflege (umgesetzt v73, am Gerät abgenommen 2026-11-18):** dateibasierter Pseudo-Sync über einen geteilten **Dropbox-Ordner** (Android + gelegentlich iPhone) — bestehender JSON-Export/-Import, **konflikt-bewusster Merge** (fragt bei abweichenden Tagen nach). Übertragen werden Tageswerte + Ereignisse; **Profil bleibt lokal-first** (pro Gerät). Kein Sync-Code, kein Secret. Details: Arbeitspaket in [`docs/BACKLOG.md`](docs/BACKLOG.md). |
-| **Backup** | halbautomatischer **Export als JSON** über native Teilen-Funktion (→ Drive/iCloud); App erinnert nach X Einträgen |
+| **Backup** | halbautomatischer **Export als JSON** über native Teilen-Funktion (→ Drive/iCloud); Erinnerung nach X Einträgen geplant, noch nicht umgesetzt |
 | **Restore/Import** | JSON importieren mit Auswahl **Ersetzen** oder **Zusammenführen (Merge)** |
 | **Excel-Historie** | einmalig **vorab per Tool zu JSON** konvertiert; App hat nur „JSON importieren" (kein Excel-Parser im Browser) |
 

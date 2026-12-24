@@ -33,3 +33,9 @@ Die drei bei der v1-Abnahme hier notierten offenen Punkte sind seither aufgelös
    **stehender Ergebnis-Dialog** die flüchtige Pille; er überlebt den Store-Re-Render über die
    Modul-Variable `offenesImportErgebnis` in `screens/profil.js` (Detail: Technik-Merkposten in
    `ENTWICKLER-NOTIZEN.md`). Der analoge „Stammdaten speichern"-Toast bleibt als Kleinigkeit offen.
+
+## Nachtrag 2026-12-24 (v81)
+
+- **Offline-Start direkt nach einem Update** hing im Splash, weil der neue Service-Worker-Cache nicht alle
+  Module enthielt. ✅ behoben in v81, abgesichert durch `tests/sw-shell.test.js`. Details in
+  `ENTWICKLER-NOTIZEN.md`, Rest der Geräte-Abnahme in `BACKLOG.md`.
