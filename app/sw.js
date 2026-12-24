@@ -7,18 +7,24 @@
 // version.js kommt, bliebe sw.js sonst unverändert → kein SW-Update → alte Version klebt
 // fest (war ein realer Bug: v63→v70 kamen nie am Gerät an). Die BUILD-Zeile erzwingt den
 // Byte-Unterschied. Sie MUSS mit js/version.js übereinstimmen.
-const BUILD = '80';
+const BUILD = '81';
 importScripts('js/version.js');
 const CACHE = 'tracking-shell-v' + self.APP_VERSION;
 // Selbstkontrolle: fällt auf, wenn beim Deploy nur eine der beiden Stellen hochgezählt wurde.
 if (BUILD !== self.APP_VERSION) {
   console.warn('[sw] BUILD (' + BUILD + ') != APP_VERSION (' + self.APP_VERSION + ') — version.js und sw.js-BUILD müssen übereinstimmen.');
 }
+// Muss JEDES Modul enthalten: Beim Update wird der alte Cache gelöscht, offline ist dann nur
+// das hier Gelistete da. Abgesichert durch tests/sw-shell.test.js.
 const SHELL = [
   '.', 'index.html', 'css/app.css',
   'js/main.js', 'js/world.js', 'js/theme.js', 'js/router.js', 'js/icons.js', 'js/felder.js', 'js/version.js',
+  'js/backup.js', 'js/calc.js', 'js/datum.js', 'js/db.js', 'js/ereignisse.js', 'js/kpi.js',
+  'js/schema.js', 'js/spritze.js', 'js/store.js', 'js/swipe.js', 'js/tooltip-chips.js', 'js/undo.js',
+  'js/screens/index.js', 'js/screens/onboarding.js', 'js/screens/eingabe.js', 'js/screens/dashboard.js',
+  'js/screens/charts.js', 'js/screens/verlauf.js', 'js/screens/profil.js',
   'vendor/uPlot.iife.min.js', 'vendor/uPlot.min.css',
-  'manifest.webmanifest',
+  'manifest.webmanifest', 'icons/icon-192.png',
 ];
 
 // Dupliziert aus app/js/sw-strategie.js (dort per node:test geprüft). Klassischer
@@ -29,7 +35,9 @@ function strategieFuer(pathname) {
 }
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
+  // cache:'reload' → frisch vom Server, sonst könnten alte Dateien aus dem HTTP-Cache landen.
+  const frisch = SHELL.map((pfad) => new Request(pfad, { cache: 'reload' }));
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(frisch)).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (e) => {
@@ -51,8 +59,10 @@ function cacheFirst(req) {
 
 // Network-first: Netz zuerst (frische App-Dateien → Updates kommen sofort an),
 // erfolgreiche Antwort in den Cache; offline → gecachte Version als Fallback.
+// 'no-cache': immer beim Server nachfragen (304 = unverändert). Ohne das lieferte der HTTP-Cache
+// bis zu 10 Minuten alte Dateien (GitHub Pages sendet max-age=600).
 function networkFirst(req) {
-  return fetch(req).then((antwort) => {
+  return fetch(req, { cache: 'no-cache' }).then((antwort) => {
     const kopie = antwort.clone();
     caches.open(CACHE).then((c) => c.put(req, kopie));
     return antwort;

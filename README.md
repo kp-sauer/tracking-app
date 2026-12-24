@@ -12,7 +12,13 @@ Sessions ohne weiteren Kontext weiterarbeiten können.
 > **v1 ist funktional fertig & abgenommen. Design-/UX-Feintuning ABGESCHLOSSEN. Backlog vollständig
 > abgearbeitet.**
 >
-> **Neueste Änderungen (2026-12-24, aktuell v80):**
+> **Neueste Änderungen (2026-12-24, aktuell v81): Offline-Start und Updates zuverlässig:**
+> - Offline-Start direkt nach einem Update hing im Splash, weil der neue Cache nicht alle Module
+>   enthielt. Der Service Worker lädt jetzt alle Module schon bei der Installation.
+> - Updates kommen sofort an: App-Dateien werden immer beim Server nachgefragt (vorher bis zu
+>   10 Minuten alter Browser-Cache).
+>
+> **Frühere Änderungen (2026-12-24, v80):**
 > - Übersicht: Tage-Pill „+ Eigene" heißt jetzt wie in den Charts nur noch „+".
 >
 > **Frühere Änderungen (2026-12-24, v79): Tage-Filter vereinheitlicht:**

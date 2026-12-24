@@ -88,6 +88,12 @@ Im Store (`store.js`, nutzt reine `undo.js`): Snapshot-Stacks im Speicher (NICHT
     am Gerät fest (am Server lag längst die neue). Deshalb die literale `BUILD`-Zeile in sw.js: sie erzwingt
     den Byte-Unterschied. Darum MUSS BUILD mit hochgezählt werden. (Früher war der Cache-Name hart in sw.js
     → änderte sich automatisch; mit der Zentralisierung ging dieser Nebeneffekt verloren.)
+  - **Fallstrick 3, neue Module in `SHELL` eintragen (seit v81):** `activate` löscht den alten Cache, im
+    neuen liegt nach einem Update nur die `SHELL`. Fehlt ein Modul, hängt der nächste Offline-Start im
+    Splash. `tests/sw-shell.test.js` prüft Vollständigkeit, Existenz der Dateien und BUILD = APP_VERSION.
+  - **Fallstrick 4, HTTP-Cache trotz network-first (seit v81):** Ein einfaches `fetch(req)` im SW darf aus
+    dem HTTP-Cache antworten (GitHub Pages: `max-age=600`). Deshalb `no-cache` in `networkFirst`, `reload`
+    in `install` und `updateViaCache: 'none'` bei der Registrierung (für `importScripts`).
 - **GitHub-Pages-Deploy: Zwei-Job-Workflow Pflicht** (seit 2026-11-23, realer Vorfall): Der Deploy
   (`.github/workflows/pages.yml`) schlug reproduzierbar fehl mit **„No artifacts named 'github-pages' were
   found" / „Found 0 artifact(s)"**. **Ursache:** Upload (`upload-pages-artifact`) und Deploy

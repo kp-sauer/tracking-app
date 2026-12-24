@@ -5,6 +5,17 @@ Priorisierte Liste nach Session 2026-10-17. Abarbeitung in Commit-Paketen.
 ---
 ---
 
+# Arbeitspaket: Offline-Start und Update-Verzögerung ✅ (2026-12-24, umgesetzt v81)
+
+- [x] **[PWA]** Offline-Start nach Update hing im Splash: `SHELL` in `app/sw.js` enthielt 19 Module nicht.
+  Jetzt vollständig, abgesichert durch `tests/sw-shell.test.js`.
+- [x] **[PWA]** Updates kamen bis zu 10 Minuten verspätet an (HTTP-Cache, `max-age=600`). App-Dateien
+  laufen jetzt mit `cache: 'no-cache'`, die SW-Registrierung mit `updateViaCache: 'none'`.
+- [ ] Geräte-Abnahme durch Nutzer (Android, iPhone).
+
+---
+---
+
 # Arbeitspaket: Tage-Filter vereinheitlicht ✅ (2026-12-24, umgesetzt v79 + v80)
 
 - [x] **[CHARTS]** Tage-Pills um **120** ergänzt: `30 · 60 · 90 · 120 · 180 · +`.
