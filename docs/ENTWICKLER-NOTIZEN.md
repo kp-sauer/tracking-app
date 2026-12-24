@@ -117,8 +117,9 @@ Im Store (`store.js`, nutzt reine `undo.js`): Snapshot-Stacks im Speicher (NICHT
   weiterhin bewusst `Date.UTC(...)` (zeitzonen-unabhängig korrekt) — die NICHT auf lokal umstellen.
 - **Charts-Zeitfilter „zeitraum"** (seit 2026-11-16): `imZeitfenster(tage, {modus:'zeitraum', von, bis})`
   filtert `von ≤ datum ≤ bis` (ISO-Lexikografie), Fallback auf alle Tage wenn von/bis fehlt. Das
-  Charts-Segment ist jetzt `Gesamt · Jahr · Tage · Zeitraum`; Tage-Pills `30·60·90·180·+` (Konstante
-  `TAGE_STUFEN`). Die seg-Leiste schaltet dynamisch `.seg-kompakt` (grau, einzeilig) ↔ blaue Umrandung
+  Charts-Segment ist jetzt `Gesamt · Jahr · Tage · Zeitraum`; Tage-Pills `30·60·90·120·180·+` (seit v79
+  zentral in db.js für Charts UND Übersicht: `TAGE_STUFEN`, Startwert für „+" `TAGE_EIGENE_START` = 150,
+  darf keine feste Stufe sein). Die seg-Leiste schaltet dynamisch `.seg-kompakt` (grau, einzeilig) ↔ blaue Umrandung
   (Umbruch) per ResizeObserver; im Nicht-kompakt-Zustand `flex-wrap:wrap`. In der Zeitraum-Ansicht öffnen
   Von/Bis-Picker GEMEINSAM (zentraler Capture-Klick, der den datumsPicker-Einzel-Toggle unterdrückt).
 - **Geschlecht-Segment volle Breite** (seit 2026-11-16, Phase C): Die Geschlecht-Zeile im Profil nutzt
@@ -347,7 +348,8 @@ Im Store (`store.js`, nutzt reine `undo.js`): Snapshot-Stacks im Speicher (NICHT
   alle beschriftet; >12 → nur jeder zweite (`index%2===0`, Start bei 0, damit der erste Tick mit der
   Jahr-Zweitzeile sichtbar bleibt). Die Ausdünnung betrifft NUR das Label in der `values`-Closure
   (Zeile 1 → Leerstring), NICHT die Tick-Positionen → Gitterlinien bleiben vollständig; `monatsTicksSek`
-  unverändert. **Kombination mit der Jahr-Zweitzeile:** `zeigeJahr` (i===0 || Jahrwechsel) bleibt
+  unverändert. **Seit v79:** beide Tick-Funktionen liefern nur Ticks `>= minSek`. uPlot zeichnet Ticks aus
+  eigenen `splits` auch vor dem Skalenbeginn, das erste Label war dadurch links abgeschnitten. **Kombination mit der Jahr-Zweitzeile:** `zeigeJahr` (i===0 || Jahrwechsel) bleibt
   UNABHÄNGIG von der Ausdünnung → an einem Jahreswechsel-Tick erscheint das Jahr IMMER, auch wenn der
   Monatsname dort ausgedünnt wäre. **Merke:** `jahr`-Granularität braucht KEINE Ausdünnung (ein Label
   je Jahr reicht platzmäßig). Browser-verifiziert (hell+dunkel): 90/180 Tage je Monat einmal,

@@ -47,6 +47,11 @@ export function datenJahre(daten) {
   return [...new Set(nachDatumSortiert(daten).map(t => +t.datum.slice(0, 4)))].sort();
 }
 
+// Feste Stufen des Tage-Filters (Übersicht + Charts). Jeder andere Wert gilt als "eigene" Anzahl.
+export const TAGE_STUFEN = Object.freeze([30, 60, 90, 120, 180]);
+// Startwert beim Tippen auf "+": darf KEINE feste Stufe sein, sonst öffnet das Eigene-Feld nicht.
+export const TAGE_EIGENE_START = 150;
+
 // Gruppiert eine Tagesliste (wie von nachDatumSortiert, hier i.d.R. ABSTEIGEND/neueste
 // zuerst übergeben) nach Kalendermonat. Reihenfolge der Gruppen und der Tage INNERHALB
 // einer Gruppe entspricht der Eingabereihenfolge (keine Umsortierung). Liefert

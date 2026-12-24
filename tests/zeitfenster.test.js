@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { imZeitfenster } from '../app/js/db.js';
+import { imZeitfenster, TAGE_STUFEN, TAGE_EIGENE_START } from '../app/js/db.js';
 
 // Hilfsdaten: sortierte Tagesliste über Jahreswechsel 2024→2026.
 const tage = [
@@ -69,4 +69,9 @@ test('zeitraum fällt bei fehlendem von/bis auf gesamt zurück', () => {
   assert.deepEqual(imZeitfenster(tage, { modus: 'zeitraum', von: '2026-01-01' }), tage);
   assert.deepEqual(imZeitfenster(tage, { modus: 'zeitraum', bis: '2026-01-01' }), tage);
   assert.deepEqual(imZeitfenster(tage, { modus: 'zeitraum' }), tage);
+});
+
+test('Tage-Filter: Startwert für eigene Anzahl ist keine feste Stufe', () => {
+  assert.deepEqual([...TAGE_STUFEN], [30, 60, 90, 120, 180]);
+  assert.equal(TAGE_STUFEN.includes(TAGE_EIGENE_START), false);
 });

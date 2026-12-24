@@ -1,4 +1,4 @@
-import { nachDatumSortiert, imZeitfenster, datenJahre } from '../db.js';
+import { nachDatumSortiert, imZeitfenster, datenJahre, TAGE_STUFEN, TAGE_EIGENE_START } from '../db.js';
 import { wAvgSerie, lineareTrend, zielInKg, DEFAULT_ZIEL } from '../calc.js';
 import { datumsPicker, formatiereDatumKurz } from '../felder.js';
 import { formatKurz, formatAchse, achsenGranularitaet, monatsTicksSek, jahresTicksSek, monatsLabelSichtbar, DATUM_KURZ_DEFAULT } from '../datum.js';
@@ -15,9 +15,6 @@ export function chartSerien(tage) {
   const trend = lineareTrend(gewicht);
   return { x, gewicht, wavg, trend };
 }
-
-// Feste Tage-Stufen der Pills; "+" (eigene) gilt als aktiv, wenn filter.tage keine davon ist.
-const TAGE_STUFEN = [30, 60, 90, 180];
 
 // Serien-Definitionen: key steuert Sichtbarkeit, Farbe folgt den Chart-Tokens.
 const SERIEN = [
@@ -489,7 +486,7 @@ export function renderCharts(container, ctx) {
       if (b.dataset.step) {
         filter.jahr = Math.max(jahrMin, Math.min(jahrMax, filter.jahr + (+b.dataset.step))); baue();
       } else if (b.dataset.tage) {
-        if (b.dataset.tage === 'eigene') { if (TAGE_STUFEN.includes(filter.tage)) filter.tage = 120; }
+        if (b.dataset.tage === 'eigene') { if (TAGE_STUFEN.includes(filter.tage)) filter.tage = TAGE_EIGENE_START; }
         else filter.tage = +b.dataset.tage;
         baue();
       }

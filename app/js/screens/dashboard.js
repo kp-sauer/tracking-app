@@ -1,5 +1,5 @@
 import { dashboardModell } from '../kpi.js';
-import { nachDatumSortiert, imZeitfenster, datenJahre } from '../db.js';
+import { nachDatumSortiert, imZeitfenster, datenJahre, TAGE_STUFEN, TAGE_EIGENE_START } from '../db.js';
 import { wAvgSerie, zielInKg, DEFAULT_ZIEL, zielgewicht, heuteLokal } from '../calc.js';
 import { icon } from '../icons.js';
 import { formatLang, DATUM_LANG_DEFAULT } from '../datum.js';
@@ -142,11 +142,11 @@ export function renderDashboard(container, ctx) {
         <span class="j">${filter.jahr}</span>
         <button data-step="1" ${filter.jahr >= jahrMax ? 'disabled' : ''}>${icon('chevron-rechts')}</button></span>`;
     } else if (filter.modus === 'tage') {
-      const istEigene = ![90, 180].includes(filter.tage);
-      kontext = `<span class="tage-pills">
-        <button class="tp ${filter.tage === 90 ? 'aktiv' : ''}" data-tage="90">90</button>
-        <button class="tp ${filter.tage === 180 ? 'aktiv' : ''}" data-tage="180">180</button>
-        <button class="tp ${istEigene ? 'aktiv' : ''}" data-tage="eigene">+ Eigene</button></span>`;
+      const istEigene = !TAGE_STUFEN.includes(filter.tage);
+      const pills = TAGE_STUFEN.map(n =>
+        `<button class="tp ${filter.tage === n ? 'aktiv' : ''}" data-tage="${n}">${n}</button>`
+      ).join('');
+      kontext = `<span class="tage-pills">${pills}<button class="tp ${istEigene ? 'aktiv' : ''}" data-tage="eigene">+ Eigene</button></span>`;
     }
 
     container.innerHTML = `
@@ -169,7 +169,7 @@ export function renderDashboard(container, ctx) {
           </div>
           <div id="dash-kontext">${kontext}</div>
         </div>
-        <div class="eigene-feld ${filter.modus === 'tage' && ![90,180].includes(filter.tage) ? 'auf' : ''}" id="dash-eigene">
+        <div class="eigene-feld ${filter.modus === 'tage' && !TAGE_STUFEN.includes(filter.tage) ? 'auf' : ''}" id="dash-eigene">
           <label>Eigene Anzahl</label>
           <span class="num">
             <button data-eigene="-1" aria-label="weniger">${icon('minus')}</button>
@@ -228,7 +228,7 @@ export function renderDashboard(container, ctx) {
       if (b.dataset.step) {
         filter.jahr = Math.max(jahrMin, Math.min(jahrMax, filter.jahr + (+b.dataset.step))); zeichne();
       } else if (b.dataset.tage) {
-        if (b.dataset.tage === 'eigene') { if ([90,180].includes(filter.tage)) filter.tage = 120; }
+        if (b.dataset.tage === 'eigene') { if (TAGE_STUFEN.includes(filter.tage)) filter.tage = TAGE_EIGENE_START; }
         else filter.tage = +b.dataset.tage;
         zeichne();
       }

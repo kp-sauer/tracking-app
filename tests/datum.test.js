@@ -80,17 +80,17 @@ test('formatAchse jahr: vierstellig', () => {
   assert.equal(formatAchse(sek('2026-05-01'), 'jahr', 'num'), '2026');
 });
 
-test('monatsTicksSek: mehrere Monate in einem Jahr -> je Monatserster', () => {
+test('monatsTicksSek: Start mitten im Monat -> erst ab dem naechsten Monatsersten', () => {
   assert.deepEqual(
     monatsTicksSek(sek('2026-09-15'), sek('2026-12-10')),
-    [sek('2026-09-01'), sek('2026-10-01'), sek('2026-11-01'), sek('2026-12-01')]
+    [sek('2026-10-01'), sek('2026-11-01'), sek('2026-12-01')]
   );
 });
 
 test('monatsTicksSek: Jahreswechsel wird korrekt ueberschritten', () => {
   assert.deepEqual(
     monatsTicksSek(sek('2025-12-05'), sek('2026-02-20')),
-    [sek('2025-12-01'), sek('2026-01-01'), sek('2026-02-01')]
+    [sek('2026-01-01'), sek('2026-02-01')]
   );
 });
 
@@ -118,10 +118,17 @@ test('monatsTicksSek: jeder Tick ist zeitzonenfrei der 1. um 00:00 UTC', () => {
   }
 });
 
-test('jahresTicksSek: Mehr-Jahres-Spanne -> je Jahreserster', () => {
+test('jahresTicksSek: Start mitten im Jahr -> erst ab dem naechsten Jahresersten', () => {
   assert.deepEqual(
     jahresTicksSek(sek('2023-02-22'), sek('2026-10-16')),
-    [sek('2023-01-01'), sek('2024-01-01'), sek('2025-01-01'), sek('2026-01-01')]
+    [sek('2024-01-01'), sek('2025-01-01'), sek('2026-01-01')]
+  );
+});
+
+test('monatsTicksSek: Start genau am Monatsersten -> dieser Tick bleibt', () => {
+  assert.deepEqual(
+    monatsTicksSek(sek('2026-09-01'), sek('2026-10-20')),
+    [sek('2026-09-01'), sek('2026-10-01')]
   );
 });
 

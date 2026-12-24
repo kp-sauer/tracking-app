@@ -7,12 +7,18 @@ Sessions ohne weiteren Kontext weiterarbeiten können.
 > **Projektziel:** siehe Abschnitt [App-Konzept](#app-konzept-ziel) weiter unten. Der Daten-Kontext
 > (Analyse der Excel) ist vollständig erfasst und bleibt als Referenz unten stehen.
 
-> ## Aktueller Stand (2026-11-25)
+> ## Aktueller Stand (2026-12-24)
 >
 > **v1 ist funktional fertig & abgenommen. Design-/UX-Feintuning ABGESCHLOSSEN. Backlog vollständig
 > abgearbeitet.**
 >
-> **Neueste Änderungen (2026-11-25, aktuell v78) — Chart-X-Achse: doppelte Labels behoben:**
+> **Neueste Änderungen (2026-12-24, aktuell v79): Tage-Filter vereinheitlicht:**
+> - Übersicht und Charts bieten dieselben Tage-Pills `30 · 60 · 90 · 120 · 180` plus eigene Anzahl
+>   (Charts „+", Übersicht „+ Eigene"). Die eigene Anzahl startet bei 150 (vorher 120).
+> - Chart-X-Achse: kein Monats-/Jahresstrich mehr links außerhalb der Daten (Label war abgeschnitten).
+>   Beginnt der Zeitraum mitten im Monat oder Jahr, startet die Beschriftung beim nächsten Ersten.
+>
+> **Frühere Änderungen (2026-11-25, v78) — Chart-X-Achse: doppelte Labels behoben:**
 > - **Ein Tick pro Monat / pro Jahr statt uPlot-Default.** Bisher setzte uPlot die Achsen-Ticks nach
 >   eigenem Raster (zusätzlich in LOKALZEIT, da kein `tzDate` konfiguriert ist) → bei Monats-Ansicht
 >   erschien derselbe Monatsname mehrfach (`Okt … Okt`), in der „Gesamt"-Ansicht dieselbe Jahreszahl

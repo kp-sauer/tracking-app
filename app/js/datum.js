@@ -92,7 +92,7 @@ export function monatsTicksSek(minSek, maxSek) {
   for (;;) {
     const tick = Date.UTC(jahr, monatIdx, 1) / 1000;
     if (tick > maxSek) break;
-    ticks.push(tick);
+    if (tick >= minSek) ticks.push(tick); // Monatserster vor dem Fenster laege links ausserhalb
     monatIdx += 1; // Dez (11) -> 12 wird von Date.UTC in Jan des Folgejahres uebersetzt
   }
   return ticks;
@@ -113,7 +113,7 @@ export function jahresTicksSek(minSek, maxSek) {
   for (;;) {
     const tick = Date.UTC(jahr, 0, 1) / 1000;
     if (tick > maxSek) break;
-    ticks.push(tick);
+    if (tick >= minSek) ticks.push(tick); // Jahreserster vor dem Fenster laege links ausserhalb
     jahr += 1;
   }
   return ticks;
